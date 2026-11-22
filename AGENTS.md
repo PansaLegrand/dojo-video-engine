@@ -146,3 +146,7 @@ Do not assume generated release output is ignored; inspect it before staging.
 Report what changed, relevant checks and limitations. Distinguish source checks,
 package publication, consumer integration and live application behavior. Keep this
 guide current when ownership or commands change; `AGENT.md` forwards here.
+
+## README demo galleries
+
+Keep the marked `dojo-demo-gallery` sections in the agent and engine READMEs aligned when adding or changing public demos. Mirror the approved showcase media with matching hashes, include every individual film in the expandable gallery, and adapt editing/source links to the owning repository. Preserve each demo's authored or recovered provenance; an attractive export does not establish autonomous model qualification.
