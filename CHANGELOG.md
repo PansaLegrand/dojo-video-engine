@@ -8,6 +8,11 @@ themselves assert that an npm package or Git tag exists; external publication
 requires the receipts and provenance in
 [`docs/release-process.md`](docs/release-process.md).
 
+## 1.3.2-rc.0 — 2026-11-24
+
+- Fix Three.js material texture references to use the canonical Scene asset-ID contract. Imported content-hash IDs such as `local:<sha256>` and other declared Scene image IDs work without renaming assets. Internal object/material ID bounds remain unchanged, and missing/wrong-type textures still fail preflight.
+- Add compatibility/negative tests and a decoded browser texture proof using a namespaced content ID. Scene v1 and Three.js extension v1 remain compatible. This is an unpublished local candidate; registry publication is a separate step.
+
 ## 1.3.1 — 2026-11-21
 
 - Add explicit background, text, mark and axis colors to the editable dataChart macro. The palette paints the chart's own surface and marks. Existing inputs preserve their previous colors and geometry.

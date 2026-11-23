@@ -116,7 +116,11 @@ export async function expressiveProof() {
             size: 4,
           },
           materials: {
-            ui: { color: "#fff", unlit: true, mapAssetId: "texture" },
+            ui: {
+              color: "#fff",
+              unlit: true,
+              mapAssetId: "local:" + "a".repeat(64),
+            },
           },
           objects: {
             card: {
@@ -143,7 +147,11 @@ export async function expressiveProof() {
     fps,
     duration,
     assets: {
-      texture: { id: "texture", type: "image", src: img.toDataURL() },
+      ["local:" + "a".repeat(64)]: {
+        id: "local:" + "a".repeat(64),
+        type: "image",
+        src: img.toDataURL(),
+      },
       film: { id: "film", type: "video", src: "/expressive-proof.mp4" },
     },
     nodes,

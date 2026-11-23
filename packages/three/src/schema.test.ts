@@ -113,3 +113,39 @@ it("samples eased plane motion by absolute seconds in shuffled order", () => {
     [2, 1, 0, 1].map((t) => evaluateThreeTransform(card, t).position.x),
   ).toEqual([8, 2, 0, 2]);
 });
+
+it.each([
+  "local:" + "a".repeat(64),
+  "project/screen one.png",
+  "素材:画面",
+  "1-image",
+])(
+  "accepts canonical Scene asset references without applying internal object-ID rules: %s",
+  (mapAssetId) => {
+    const parsed = parseThreeScene({
+      ...fixture,
+      materials: { body: { color: "white", mapAssetId } },
+    });
+    expect(parsed.materials.body?.mapAssetId).toBe(mapAssetId);
+  },
+);
+it("keeps empty texture references and invalid internal material/object IDs rejected", () => {
+  expect(() =>
+    parseThreeScene({
+      ...fixture,
+      materials: { body: { color: "white", mapAssetId: "" } },
+    }),
+  ).toThrow();
+  expect(() =>
+    parseThreeScene({
+      ...fixture,
+      objects: { ["local:" + "a".repeat(64)]: fixture.objects.wheel },
+    }),
+  ).toThrow();
+  expect(() =>
+    parseThreeScene({
+      ...fixture,
+      materials: { "local:material": { color: "white" } },
+    }),
+  ).toThrow();
+});

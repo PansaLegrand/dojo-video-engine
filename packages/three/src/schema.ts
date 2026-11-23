@@ -2,6 +2,7 @@ import { applyEasing } from "@dojo-video-engine/core";
 import { easingValueSchema } from "@dojo-video-engine/schema/values";
 import { z } from "zod/v3";
 import {
+  assetSchema,
   colorValueSchema,
   type SceneNodeInput,
 } from "@dojo-video-engine/schema";
@@ -117,7 +118,11 @@ const camera = z
 const material = z
   .object({
     color: colorValueSchema,
-    mapAssetId: id.optional(),
+    mapAssetId: assetSchema.shape.id
+      .describe(
+        "Exact ID of a declared Scene image asset, including host namespaces such as local:<content-hash>. This is an asset reference, not a short Three.js object/material ID or a URL.",
+      )
+      .optional(),
     unlit: z.boolean().default(false),
     opacity: z.number().min(0).max(1).default(1),
     roughness: z.number().min(0).max(1).default(0.6),
