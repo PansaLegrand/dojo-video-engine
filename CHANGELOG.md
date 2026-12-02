@@ -8,6 +8,12 @@ themselves assert that an npm package or Git tag exists; external publication
 requires the receipts and provenance in
 [`docs/release-process.md`](docs/release-process.md).
 
+## 1.3.2-rc.1 — 2026-12-02
+
+- Add `barLineChart`: one ordered keyed data model and explicit zero-containing domain compile into editable native bars, line points, markers and labels on a shared scale. Keys stay independent of display text, allowing manual label/color changes to survive targeted updates.
+- Export bounded role and reveal-timing helpers for consumer inspection and minimal retiming/highlight edits. Bar geometry stays data-correct during reveal and the line appears only after bars settle.
+- Retain old `dataChart` and `comparisonChart` expansion bytes. Add independent numeric, malformed-input and decoded browser preview/export regressions including manual label preservation. Scene v1 stays unchanged; this synchronized package candidate is unpublished.
+
 ## 1.3.2-rc.0 — 2026-11-24
 
 - Fix Three.js material texture references to use the canonical Scene asset-ID contract. Imported content-hash IDs such as `local:<sha256>` and other declared Scene image IDs work without renaming assets. Internal object/material ID bounds remain unchanged, and missing/wrong-type textures still fail preflight.

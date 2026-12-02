@@ -1,10 +1,20 @@
-import {remixBlueprintMacro, blueprintIndex, blueprintDetails} from "./remix-blueprint.js";
+import {
+  remixBlueprintMacro,
+  blueprintIndex,
+  blueprintDetails,
+} from "./remix-blueprint.js";
 import { z } from "zod/v3";
 import { uiWalkthroughCardMacro } from "./ui-walkthrough-card.js";
 import { radialGroupMacro } from "./radial-group.js";
 import { kineticSplitMacro } from "./kinetic-split.js";
 import { comparisonChartMacro } from "./comparison-chart.js";
 import { dataChartMacro } from "./data-chart.js";
+import { barLineChartMacro } from "./bar-line-chart.js";
+export {
+  barLineChartParams,
+  barLineChartRoles,
+  resolveBarLineChartTiming,
+} from "./bar-line-chart.js";
 import {
   canonicalEffectParamKeys,
   effectParamAliases,
@@ -263,7 +273,15 @@ export type MacroDocumentationDefinition = Readonly<{
 export function macroDefinitions(): readonly MacroDocumentationDefinition[] {
   return Object.freeze(
     Array.from(registry.values(), ({ name, description, usage, params }) =>
-      Object.freeze({ name, description, usage, params, ...(name==="remixBlueprint"?{blueprints:blueprintIndex,describeBlueprint:blueprintDetails}:{}) }),
+      Object.freeze({
+        name,
+        description,
+        usage,
+        params,
+        ...(name === "remixBlueprint"
+          ? { blueprints: blueprintIndex, describeBlueprint: blueprintDetails }
+          : {}),
+      }),
     ),
   );
 }
@@ -1351,6 +1369,7 @@ registerMacro<z.infer<typeof calloutArrowParams>>({
 });
 
 registerMacro(dataChartMacro);
+registerMacro(barLineChartMacro);
 registerMacro(remixBlueprintMacro);
 registerMacro(comparisonChartMacro);
 registerMacro(kineticSplitMacro);

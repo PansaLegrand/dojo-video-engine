@@ -1,11 +1,16 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
+import { writeFileSync, unlinkSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { createServer } from "vite";
-import { expandMacroNodeInput } from "@dojo-video-engine/presets/macros";
+import {
+  expandMacroNodeInput,
+  barLineChartRoles,
+  resolveBarLineChartTiming,
+} from "@dojo-video-engine/presets/macros";
 import { applyScenePatch, parseScene } from "@dojo-video-engine/schema";
 
 const harness = fileURLToPath(new URL(".", import.meta.url));
@@ -16,25 +21,38 @@ const fps = 24;
 const duration = 36;
 
 function decode(bytes, width, height) {
-  return execFileSync(
-    "ffmpeg",
-    [
-      "-v",
-      "error",
-      "-i",
-      "pipe:0",
-      "-vf",
-      `scale=${width}:${height}`,
-      "-fps_mode",
-      "passthrough",
-      "-f",
-      "rawvideo",
-      "-pix_fmt",
-      "rgb24",
-      "pipe:1",
-    ],
-    { input: bytes, maxBuffer: width * height * 3 * (duration + 1) },
-  );
+  // File-backed input avoids Node/FFmpeg pipe probing stalls; never reuse a
+  // user path. Calls are sequential within this uniquely owned proof directory.
+  const input = join(output, ".decode-input.bin");
+  writeFileSync(input, bytes);
+  try {
+    return execFileSync(
+      "ffmpeg",
+      [
+        "-nostdin",
+        "-v",
+        "error",
+        "-i",
+        input,
+        "-vf",
+        `scale=${width}:${height}`,
+        "-fps_mode",
+        "passthrough",
+        "-f",
+        "rawvideo",
+        "-pix_fmt",
+        "rgb24",
+        "pipe:1",
+      ],
+      {
+        maxBuffer: width * height * 3 * (duration + 1),
+        timeout: 30000,
+        stdio: ["ignore", "pipe", "pipe"],
+      },
+    );
+  } finally {
+    unlinkSync(input);
+  }
 }
 
 function expand(width, height, input) {
@@ -406,6 +424,179 @@ try {
       return { background: pixel(2, 2), lengths };
     },
   );
+  // R38: one data model must drive both final mark types through preview and export.
+  const sharedValues = [12, 18, 31, 24];
+  const sharedInput = {
+    macro: "barLineChart",
+    id: "shared",
+    title: "Weekly signups",
+    unit: "thousands",
+    domain: { min: 0, max: 40 },
+    data: sharedValues.map((value, i) => ({
+      key: `w${i + 1}`,
+      label: `W${i + 1}`,
+      value,
+    })),
+    barRevealFrames: 6,
+    lineRevealFrames: 6,
+    palette: {
+      background: "#101820",
+      text: "#ffffff",
+      bars: "#ff4020",
+      line: "#20e8ff",
+      axis: "#94a3b8",
+    },
+  };
+  const roles = barLineChartRoles(
+    "shared",
+    sharedInput.data.map((d) => d.key),
+  );
+  const authored = expand(960, 540, sharedInput);
+  const manual = applyScenePatch(authored, [
+    { op: "setText", id: roles.points[0].label, text: "Week one" },
+    { op: "setStyle", id: roles.points[0].label, style: { color: "#86dad6" } },
+  ]);
+  assert(manual.ok, JSON.stringify(manual.errors));
+  const original = parseScene(manual.scene),
+    revised = structuredClone(original);
+  const originalLabel = allNodes(original.nodes).find(
+    (n) => n.id === roles.points[0].label,
+  );
+  const timing = resolveBarLineChartTiming({
+    duration,
+    fps,
+    barRevealFrames: 12,
+    lineRevealFrames: 6,
+  });
+  for (const role of roles.points) {
+    const node = allNodes(revised.nodes).find((n) => n.id === role.bar);
+    for (const animation of node.animations)
+      animation.frames[1].frame = timing.barRevealFrames;
+  }
+  const lineGroup = allNodes(revised.nodes).find(
+    (n) => n.id === roles.lineMarks,
+  );
+  lineGroup.from = timing.lineFrom;
+  lineGroup.duration = timing.lineDuration;
+  for (const id of [roles.points[2].bar, roles.points[2].marker])
+    allNodes(revised.nodes).find((n) => n.id === id).style.fill = "#e8cc20";
+  assert.deepEqual(
+    allNodes(revised.nodes).find((n) => n.id === roles.points[0].label),
+    originalLabel,
+  );
+  assert.deepEqual(
+    allNodes(revised.nodes).map((n) => n.id),
+    allNodes(original.nodes).map((n) => n.id),
+  );
+  function sharedProbe(barFrames, highlighted) {
+    return (rgb, width, height, frame) => {
+      const pixel = (x, y) =>
+        rgb.subarray((y * width + x) * 3, (y * width + x) * 3 + 3);
+      const isLine = ([r, g, b]) =>
+        g > 160 && b > 180 && g > r + 80 && b > r + 80;
+      const centers = sharedValues.map(
+        (_, i) => width * (0.08 + (0.84 * (i + 0.5)) / 4),
+      );
+      const baseline = height * 0.72;
+      const ends = sharedValues.map(
+        (value) => baseline - (height * 0.45 * value) / 40,
+      );
+      const lengths = centers.map((center, i) => {
+        const rows = [];
+        for (let y = Math.floor(height * 0.26); y <= Math.ceil(baseline); y++) {
+          const [r, g, b] = pixel(Math.round(center + 8), y);
+          const match =
+            highlighted && i === 2
+              ? r > 150 && g > 130 && b < 90
+              : r > 150 && r > g + 70 && r > b + 80;
+          if (match) rows.push(y);
+        }
+        const expected =
+          ((height * 0.45 * sharedValues[i]) / 40) *
+          Math.min(1, frame / barFrames);
+        assert(
+          Math.abs(rows.length - expected) <= 5,
+          `Shared bar ${i} must encode data at frame ${frame}: ${rows.length} vs ${expected}`,
+        );
+        if (rows.length)
+          assert(
+            Math.abs(rows.at(-1) - baseline) <= 3,
+            "Shared bars must retain the zero baseline",
+          );
+        return rows.length;
+      });
+      let lineInk = 0,
+        mintLabel = 0;
+      const perColumn = new Array(width).fill(0);
+      for (let y = Math.floor(height * 0.26); y < Math.ceil(baseline); y++)
+        for (let x = Math.floor(width * 0.08); x < width * 0.92; x++)
+          if (isLine(pixel(x, y))) {
+            lineInk++;
+            perColumn[x]++;
+            const i = Math.max(
+              0,
+              Math.min(
+                2,
+                centers.findLastIndex((cx) => cx <= x),
+              ),
+            );
+            const dx = centers[i + 1] - centers[i],
+              dy = ends[i + 1] - ends[i];
+            assert(
+              Math.abs(dy * (x - centers[i]) - dx * (y - ends[i])) /
+                Math.hypot(dx, dy) <=
+                5,
+              "Shared line drifted from independent bar tips",
+            );
+          }
+      if (frame < barFrames)
+        assert.equal(lineInk, 0, "Line must wait for the bar reveal");
+      if (frame === duration - 1) {
+        assert(lineInk > 250, "The complete shared line must be visible");
+        for (let x = Math.ceil(centers[0] + 7); x < centers[3] - 7; x++)
+          if (centers.every((cx) => Math.abs(cx - x) > 7))
+            assert(
+              perColumn[x] > 0,
+              `Shared settled line disconnected at ${x}`,
+            );
+      }
+      for (let y = Math.floor(height * 0.78); y < height * 0.845; y++)
+        for (let x = Math.floor(width * 0.08); x < width * 0.29; x++) {
+          const [r, g, b] = pixel(x, y);
+          if (g > r + 40 && b > r + 40 && r > 65) mintLabel++;
+        }
+      assert(
+        mintLabel > 25,
+        "The manual mint label must remain visibly rendered",
+      );
+      return { lengths, lineInk, mintLabel };
+    };
+  }
+  report.charts.shared = await render(
+    page,
+    "shared",
+    original,
+    sharedProbe(6, false),
+  );
+  report.charts.sharedFollowup = await render(
+    page,
+    "shared-followup",
+    parseScene(revised),
+    sharedProbe(12, true),
+  );
+  assert(
+    report.charts.sharedFollowup.decoded[4].lengths[2] <
+      report.charts.shared.decoded[4].lengths[2] * 0.7,
+    "Follow-up must actually slow the bar reveal",
+  );
+  for (let i = 0; i < 4; i++)
+    assert(
+      Math.abs(
+        report.charts.shared.decoded.at(-1).lengths[i] -
+          report.charts.sharedFollowup.decoded.at(-1).lengths[i],
+      ) <= 4,
+      "Retiming/highlight cannot change data geometry",
+    );
   await writeFile(join(output, "report.json"), JSON.stringify(report, null, 2));
   console.log("Chart browser previews and decoded exports passed:", output);
 } finally {
