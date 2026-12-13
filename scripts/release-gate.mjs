@@ -41,6 +41,7 @@ const steps =
         ["pnpm", ["resource:smoke"]],
         ["pnpm", ["golden:test"]],
         ["node", ["tools/golden/verify-chart.mjs"]],
+        ["node", ["tools/golden/verify-voiceover.mjs"]],
         ["node", ["scripts/verify-media-content.mjs"]],
         ["node", ["scripts/verify-terminal-editing.mjs", "--pack-source"]],
         ["pnpm", ["cross-browser"]],

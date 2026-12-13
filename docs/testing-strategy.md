@@ -27,6 +27,11 @@ Build first: package typechecks rely on generated project-reference declarations
   FFmpeg. Requires `ffmpeg`/`ffprobe`; retains source hashes, Scenes, exports and
   measured tone/color results under ignored `test-results/media/`. The full gate
   includes this check. `pnpm check:media-oracle` fault-tests the independent grader.
+- `pnpm build && node tools/golden/verify-voiceover.mjs` exercises an offline
+  [ElevenLabs adapter](../examples/README.md#elevenlabs-voiceover), reversible
+  voiceover placement, Chromium playback and export. FFmpeg checks the onset,
+  tones, volume and surrounding silence in both channels. The full release
+  gate includes this synthetic test. No external speech request is sent.
 - `pnpm build && node tools/golden/verify-chart.mjs`: render a portrait line
   chart with individually edited markers and a signed landscape bar chart. The
   test checks the geometry at six preview seeks and decodes all 36 MP4 frames

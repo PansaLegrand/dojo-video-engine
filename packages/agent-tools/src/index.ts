@@ -885,3 +885,4 @@ export * from "./browser-evidence.js";
 export * from "./evidence.js";
 export * from "./workflow.js";
 export * from "./workflow-evidence.js";
+export * from "./voiceover.js";

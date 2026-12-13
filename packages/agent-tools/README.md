@@ -87,6 +87,44 @@ defensive canonical Scene/patch evidence after the model loop. Handles and
 revisions are process-local; durable projects, authorization, and multi-user
 coordination remain host responsibilities.
 
+## Voiceovers from a host
+
+`draftVoiceover` accepts a saved audio asset and stages an editable audio
+node. This helper is available in the source checkout. A host can use any
+speech provider, including [ElevenLabs](https://github.com/PansaLegrand/dojo-video-engine/blob/main/examples/elevenlabs-voiceover.mjs).
+
+```ts
+import {
+  createSceneWorkspace,
+  draftVoiceover,
+} from "@dojo-video-engine/agent-tools";
+
+const workspace = createSceneWorkspace(scene);
+const draft = draftVoiceover(workspace, {
+  expectedRevision: 0,
+  nodeId: "intro-voice",
+  assetId: "saved-voice-73",
+  src: "/media/voice-73.mp3",
+  mimeType: "audio/mpeg",
+  durationSeconds: 3.45,
+  fromFrame: 12,
+  volume: 1,
+});
+// Preview draft.scene and ask for approval before committing.
+workspace.commit(draft);
+```
+
+Use a fresh asset ID, a stable host path such as `media/intro.mp3` or
+`/media/intro.mp3`, and the duration measured from decoded audio. The path
+accepts plain file segments with letters, digits, underscores, dots and
+hyphens. Leave access tokens and provider data out of the Scene. The host
+owns authorization, data validation, storage and any provider costs.
+
+The clip rounds up to the next whole frame when necessary. A short Scene
+expands to include its tail. Asset registration, node placement and any
+duration extension undo together. Use the revision recorded before synthesis.
+If the workspace changes, review a new placement of the same saved asset.
+
 ## Proof frames and artifacts
 
 `selectProofFrames()` ranks explicit frames, changed-node windows, media cuts,

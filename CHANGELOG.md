@@ -8,6 +8,13 @@ themselves assert that an npm package or Git tag exists; external publication
 requires the receipts and provenance in
 [`docs/release-process.md`](docs/release-process.md).
 
+## Unreleased
+
+- Add `draftVoiceover` to `@dojo-video-engine/agent-tools` for reversible,
+  revision-checked placement of host-owned audio. A credential-free
+  [ElevenLabs integration example](examples/README.md#elevenlabs-voiceover)
+  includes offline playback and decoded MP4 checks. Scene v1 is unchanged.
+
 ## 1.3.2-rc.1 — 2026-12-02
 
 - Add `barLineChart`: one ordered keyed data model and explicit zero-containing domain compile into editable native bars, line points, markers and labels on a shared scale. Keys stay independent of display text, allowing manual label/color changes to survive targeted updates.

@@ -47,6 +47,57 @@ pnpm --filter @dojo-video-engine/golden run example examples/generated/tiktok-ca
 
 The trailing numbers are optional frame indices written as PNGs next to the MP4.
 
+## ElevenLabs voiceover
+
+Run this example locally with Node, pnpm, FFmpeg and Playwright Chromium.
+It substitutes a synthetic MP3 for the provider response and requires no
+credentials.
+
+```sh
+pnpm build
+pnpm --filter @dojo-video-engine/golden exec playwright install chromium
+node tools/golden/verify-voiceover.mjs
+```
+
+The [verification script](../tools/golden/verify-voiceover.mjs) exercises the
+[server adapter](elevenlabs-voiceover.mjs), drafts a voiceover at frame 12,
+checks Undo and Redo, runs browser playback, exports an MP4 and checks both
+decoded audio channels. The script prints the output folder under
+`test-results/voiceover/`.
+
+For real speech, call the adapter in your server after the user approves
+the script, voice and cost. It makes one [ElevenLabs Create Speech](https://elevenlabs.io/docs/api-reference/text-to-speech/convert)
+request using `eleven_flash_v2_5` and `mp3_44100_128`. Supply two host callbacks.
+
+- `authorizedFetch(url, init)` uses your existing server authentication for
+  the fixed ElevenLabs endpoint and respects the request's abort signal and
+  redirect policy. Send each approved job once. If the outcome is unknown,
+  reconcile it before starting any new paid request.
+- `saveAndProbe(blob)` checks the MP3, stores a durable copy tied to the job
+  and returns `{ assetId, src, durationSeconds }`. Measure the decoded clip.
+  Serve it from a stable path on the application's origin.
+
+```js
+import { draftVoiceover } from "@dojo-video-engine/agent-tools";
+import { synthesizeApprovedVoiceover } from "./elevenlabs-voiceover.mjs";
+
+const saved = await synthesizeApprovedVoiceover(
+  { text: approved.text, voiceId: approved.voiceId },
+  { authorizedFetch, saveAndProbe },
+);
+const draft = draftVoiceover(workspace, {
+  ...saved,
+  nodeId: approved.nodeId,
+  fromFrame: approved.fromFrame,
+  expectedRevision: approved.revision,
+});
+// Preview draft.scene. Commit the same draft upon placement approval.
+```
+
+Keep credentials in the host and pass only the saved audio reference to
+the editor. If a draft goes stale, reuse the saved audio and get approval
+for its new placement. See the [workspace example](../packages/agent-tools/README.md#voiceovers-from-a-host).
+
 ## generated/
 
 `examples/generated/*.json` is produced from the shared showcase scenes:
