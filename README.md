@@ -13,6 +13,18 @@ used by DojoClip and Dojo Video Agent.
 
 <!-- dojo-demo-gallery:start -->
 
+### AMD earnings · from script to narrated video
+
+[![Animated excerpts from the AMD earnings brief showing a chip, revenue bars and a data center sales chart](docs/assets/showcase/amd-earnings/preview.gif)](docs/assets/showcase/amd-earnings/AMD-Q3-2026.mp4)
+
+[Watch with sound (63 seconds)](docs/assets/showcase/amd-earnings/AMD-Q3-2026.mp4) · [Download the editable project](https://raw.githubusercontent.com/PansaLegrand/dojo-video-agent/main/examples/amd-earnings/AMD-Q3-2026.dojoproject) · [English subtitles](docs/assets/showcase/amd-earnings/AMD-Q3-2026.srt)
+
+A 953-character script turns [AMD’s Q3 2026 results](https://ir.amd.com/news-events/press-releases/detail/1303/amd-reports-third-quarter-2026-financial-results) into six animated scenes. Change the revenue chart, retime a caption or replace the narration on the same timeline.
+
+**Try it without an API key.** [Run Dojo Video Agent](https://github.com/PansaLegrand/dojo-video-agent#run-locally), choose **New video → Project package → Import into empty project**, then select the downloaded `.dojoproject` file.
+
+This demo used scripted agent calls and excerpts from an existing ElevenLabs recording. [Explore the project](https://github.com/PansaLegrand/dojo-video-agent/blob/main/examples/amd-earnings/README.md) or [add narration to your own app](examples/README.md#elevenlabs-voiceover).
+
 ### North Studio · a chart becomes a portrait film
 
 [![Animated portrait chart with a coral peak, mint Week one label and North Studio logo ending](docs/assets/showcase/north-studio/preview.gif)](docs/assets/showcase/north-studio/portrait.mp4)
@@ -58,10 +70,11 @@ https://github.com/user-attachments/assets/32125d51-061f-4a0f-b0ab-e15f79edb770
 An original Lottie story, handwriting drawn stroke by stroke, and expressive editable text.
 
 <details>
-<summary>Watch all 19 individual films</summary>
+<summary>Watch all 20 individual films</summary>
 
 | Film                                                                      | Creative direction              |
 | ------------------------------------------------------------------------- | ------------------------------- |
+| [AMD Q3 2026](docs/assets/showcase/amd-earnings/AMD-Q3-2026.mp4)           | Narrated earnings brief         |
 | [North Studio](docs/assets/showcase/north-studio/portrait.mp4)            | Portrait chart and brand ending |
 | [Night Garden · Nocturne](docs/assets/showcase/night-garden/nocturne.mp4) | Botanical motion identity       |
 | [Night Garden · Ink Press](docs/assets/showcase/night-garden/press.mp4)   | Print-inspired motion identity  |

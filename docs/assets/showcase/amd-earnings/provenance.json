@@ -1,0 +1,22 @@
+{
+  "title": "AMD Q3 2026 earnings brief",
+  "approvedForReadme": "2026-12-13",
+  "source": "https://ir.amd.com/news-events/press-releases/detail/1303/amd-reports-third-quarter-2026-financial-results",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "frames": 1895,
+  "durationSeconds": 63.166667,
+  "audio": "English narration, stereo AAC",
+  "engineVersion": "1.3.2-rc.1",
+  "classification": "Scripted local agent tool calls, six editable scenes and a previously recorded ElevenLabs narration edited to the script. No live model or speech generation in this run.",
+  "sourceFile": "AMD-Q3-2026.mp4",
+  "sourceSha256": "0a14748601417c5d0e4d3bb9697e9c67a2c2279dab42a8902430e118f3d507f9",
+  "subtitles": "AMD-Q3-2026.srt",
+  "subtitlesSha256": "bb2d966155814a3e0c2665b9ce7704305c8b32c5d83635454fff0175d2484049",
+  "preview": "preview.gif",
+  "previewSha256": "e94baaadc1dd6fb27c95aa379e6a04155ad5193cf165ac2d0d5440085140fa71",
+  "previewTransform": "Silent excerpts at 1.00–3.86, 4.44–8.27 and 21.40–26.55 seconds. GIF at 832×468, 12 fps.",
+  "project": "https://github.com/PansaLegrand/dojo-video-agent/blob/main/examples/amd-earnings/AMD-Q3-2026.dojoproject",
+  "projectSha256": "cd8b1b7ca559d0cbe44a815207e009d24256350fc0c6bfea3703733f99e269dc"
+}

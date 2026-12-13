@@ -1,0 +1,103 @@
+1
+00:00:00,033 --> 00:00:03,867
+AMD’s third quarter 2026 financial results.
+
+2
+00:00:04,133 --> 00:00:05,633
+Start with revenue.
+
+3
+00:00:05,633 --> 00:00:09,700
+AMD reported $13.4 billion,
+
+4
+00:00:09,700 --> 00:00:13,500
+up 45% from a year earlier.
+
+5
+00:00:13,500 --> 00:00:15,700
+Last year's comparable quarter
+
+6
+00:00:15,700 --> 00:00:19,100
+was about $9.25 billion.
+
+7
+00:00:19,367 --> 00:00:21,933
+The largest driver was data center.
+
+8
+00:00:21,933 --> 00:00:23,000
+That segment produced
+
+9
+00:00:23,000 --> 00:00:25,633
+$8.5 billion of revenue,
+
+10
+00:00:25,633 --> 00:00:28,667
+up 97% year over year.
+
+11
+00:00:28,667 --> 00:00:30,967
+In practical terms, it nearly doubled.
+
+12
+00:00:31,267 --> 00:00:34,200
+The other businesses tell a more varied story.
+
+13
+00:00:34,200 --> 00:00:36,367
+Combined client and gaming revenue
+
+14
+00:00:36,367 --> 00:00:38,067
+was $3.7 billion,
+
+15
+00:00:38,067 --> 00:00:39,267
+down 8%.
+
+16
+00:00:39,600 --> 00:00:41,667
+Earnings per share also rose.
+
+17
+00:00:41,667 --> 00:00:43,833
+GAAP diluted earnings were
+
+18
+00:00:43,833 --> 00:00:46,333
+$1.46 per share,
+
+19
+00:00:46,333 --> 00:00:48,767
+compared with $0.75 a year earlier.
+
+20
+00:00:49,133 --> 00:00:50,033
+For the fourth quarter,
+
+21
+00:00:50,033 --> 00:00:51,300
+management guided to about
+
+22
+00:00:51,300 --> 00:00:53,433
+$17 billion of revenue
+
+23
+00:00:53,433 --> 00:00:55,267
+plus or minus 3%
+
+24
+00:00:55,267 --> 00:00:59,533
+and approximately 55% non-GAAP gross margin.
+
+25
+00:00:59,533 --> 00:01:01,233
+Those are forward-looking estimates
+
+26
+00:01:01,233 --> 00:01:03,133
+as of the report date.
